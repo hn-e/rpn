@@ -51,6 +51,34 @@
       object-fit:cover;
     }
 
+
+    .ribbon{
+      overflow:hidden;
+      white-space:nowrap;
+    }
+
+    .ribbon-track{
+      display:inline-block;
+      white-space:nowrap;
+      animation: scroll linear infinite;
+      font-size:8rem; /* bigger text */
+      font-weight:700;
+    }
+
+    .fast .ribbon-track{ animation-duration:16s; }
+    .medium .ribbon-track{ animation-duration:10s; }
+    .slow .ribbon-track{ animation-duration:24s; }
+
+    @keyframes scroll{
+      from{ transform:translateX(0); }
+      to{ transform:translateX(-50%); }
+    }
+
+
+
+
+
+
   </style>
 </head>
 
@@ -110,31 +138,81 @@
   </div>
 
 
-<section id="counters" class="py-64 bg-gray-50 text-center">
-  <div class="flex justify-center gap-12 text-4xl font-bold">
+  <section id="counters" class="py-64 bg-gray-50 text-center">
+    <div class="flex justify-center gap-12 text-4xl font-bold">
 
-    <div class="counter-card" data-img="./arpfull.png">
-      <span class="counter special-text text-5xl" data-target="1500">0</span>+<br>
-      <span>Students Trained</span>
+      <div class="counter-card" data-img="./arpfull.png">
+        <span class="counter special-text text-5xl" data-target="1500">0</span>+<br>
+        <span>Students Trained</span>
+      </div>
+
+      <div class="counter-card" data-img="./arphead.png">
+        <span class="counter special-text text-5xl" data-target="4">0</span>+<br>
+        <span>Active B2B Clients</span>
+      </div>
+
+      <div class="counter-card" data-img="./arpfull.png">
+        <span class="counter special-text text-5xl" data-target="25">0</span>+<br>
+        <span>Schools Engaged</span>
+      </div>
+
+      <div class="counter-card" data-img="./arpfull.png">
+        <span class="counter special-text text-5xl" data-target="5800">0</span>+<br>
+        <span>Instagram Community</span>
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+
+  <section class="py-24 bg-black text-white space-y-6">
+
+    <div class="ribbon fast">
+      <div class="ribbon-track text-purple-700">
+        AI-first Full Stack Developer, Growth Marketer, and the founder of TechRooot Technology
+        AI-first Full Stack Developer, Growth Marketer, and the founder of TechRooot Technology
+      </div>
     </div>
 
-    <div class="counter-card" data-img="./arphead.png">
-      <span class="counter special-text text-5xl" data-target="4">0</span>+<br>
-      <span>Active B2B Clients</span>
+    <div class="ribbon medium">
+      <div class="ribbon-track text-purple-300">
+        AI-first Full Stack Developer, Growth Marketer, and the founder of TechRooot Technology
+        AI-first Full Stack Developer, Growth Marketer, and the founder of TechRooot Technology
+      </div>
     </div>
 
-    <div class="counter-card" data-img="./arpfull.png">
-      <span class="counter special-text text-5xl" data-target="25">0</span>+<br>
-      <span>Schools Engaged</span>
+    <div class="ribbon slow">
+      <div class="ribbon-track text-purple-500">
+        AI-first Full Stack Developer, Growth Marketer, and the founder of TechRooot Technology
+        AI-first Full Stack Developer, Growth Marketer, and the founder of TechRooot Technology
+      </div>
     </div>
 
-    <div class="counter-card" data-img="./arpfull.png">
-      <span class="counter special-text text-5xl" data-target="5800">0</span>+<br>
-      <span>Instagram Community</span>
-    </div>
+  </section>
 
+
+
+
+<section class="group relative h-[100vh] flex items-end justify-center text-center text-white">
+  <img src="./arpfull.png" class="absolute inset-0 w-full h-full object-cover -z-10">
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-black/50 group-hover:bg-black/65 transition-all duration-300 -z-10"></div>
+
+  <!-- Text container -->
+  <div class="relative pb-16 px-6 max-w-4xl">
+    <p class="mt-4 text-3xl relative z-10">
+      I build high-impact web products and learning experiences by blending modern frontend engineering (React, Next.js), reliable backends (Node.js, Python), and practical AI/LLM integrations.
+    </p>
   </div>
 </section>
+
+
+
+
 
 
   <div id="cursorPreview" class="fixed w-64 h-64 overflow-hidden pointer-events-none opacity-0 transition">
