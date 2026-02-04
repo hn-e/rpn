@@ -16,6 +16,9 @@
     body {
       font-family: "DM Serif Text", serif;
     }
+    .special-text {
+      font-family: 'Protest Guerrilla', serif;
+    }
     .text-mask {
       background-image: url("./arphead.png");
       background-size: 120%;
@@ -27,6 +30,27 @@
       display: inline-block;
       transition: background-position 0.08s linear;
     }
+
+
+    #cursorPreview{
+      position:fixed;
+      width:500px;
+      height:500px;
+      overflow:hidden;
+      background:rgba(255,255,255,.85);
+      backdrop-filter:blur(6px);
+      pointer-events:none;
+      opacity:0;
+      transition:opacity .2s ease;
+      z-index:9999;
+    }
+
+    #cursorPreview img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
   </style>
 </head>
 
@@ -42,7 +66,7 @@
   <!-- Overlay Menu -->
   <div id="menuOverlay" class="fixed inset-0 z-40 flex items-center justify-center pointer-events-none">
     <div id="menuCircle" class="w-0 h-0 rounded-full bg-purple-600 transition-all duration-500 ease-out flex items-center justify-center overflow-hidden">
-      <div class="opacity-0 text-center text-white text-3xl space-y-4" id="menuLinks">
+      <div class="opacity-0 special-text text-center text-white text-3xl space-y-4" id="menuLinks">
         <a href="#">WORK</a>
         <br><br>
         <a href="#">CONTACT</a>
@@ -74,14 +98,10 @@
           </defs>
         </svg>
         <div class="mx-auto max-w-md text-center lg:mx-0 lg:flex-auto lg:py-32 lg:text-left">
-          <h2 class="text-3xl font-semibold tracking-tight text-balance text-white sm:text-4xl">AI brains. Marketing muscle. Builder mindset.</h2>
-          <p class="mt-6 text-lg/8 text-pretty text-gray-300">Why assemble a tech Avengers when I’m already the squad?</p>
+          <h2 class="text-3xl font-semibold tracking-tight text-balance text-white sm:text-4xl">Your <span class="text-5xl special-text">Swiss-army-knife</span>.</h2>
+          <p class="mt-6 text-lg/8 text-pretty text-gray-300">Why assemble a tech Avengers when <span class="text-2xl special-text">I’m</span> already the squad?</p>
           <div class="mt-10 flex items-center justify-center gap-x-6 lg:justify-start">
-            <a href="#" class="rounded-md bg-gray-700 px-3.5 py-2.5 text-sm font-semibold text-white inset-ring inset-ring-white/5 hover:bg-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"> Get started </a>
-            <a href="#" class="text-sm/6 font-semibold text-white hover:text-gray-100">
-              Learn more
-              <span aria-hidden="true">→</span>
-            </a>
+            <a href="#" class="rounded-md bg-gray-700 px-3.5 py-2.5 text-sm font-semibold text-white inset-ring inset-ring-white/5 hover:bg-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white uppercase"> Contact </a>
           </div>
         </div>
         <div id="lottie"></div>
@@ -89,7 +109,39 @@
     </div>
   </div>
 
-  
+
+<section id="counters" class="py-64 bg-gray-50 text-center">
+  <div class="flex justify-center gap-12 text-4xl font-bold">
+
+    <div class="counter-card" data-img="./arpfull.png">
+      <span class="counter special-text text-5xl" data-target="1500">0</span>+<br>
+      <span>Students Trained</span>
+    </div>
+
+    <div class="counter-card" data-img="./arphead.png">
+      <span class="counter special-text text-5xl" data-target="4">0</span>+<br>
+      <span>Active B2B Clients</span>
+    </div>
+
+    <div class="counter-card" data-img="./arpfull.png">
+      <span class="counter special-text text-5xl" data-target="25">0</span>+<br>
+      <span>Schools Engaged</span>
+    </div>
+
+    <div class="counter-card" data-img="./arpfull.png">
+      <span class="counter special-text text-5xl" data-target="5800">0</span>+<br>
+      <span>Instagram Community</span>
+    </div>
+
+  </div>
+</section>
+
+
+  <div id="cursorPreview" class="fixed w-64 h-64 overflow-hidden pointer-events-none opacity-0 transition">
+    <img id="cursorImg" class="w-full h-full object-cover">
+  </div>
+
+
   
 
 <script>
@@ -135,6 +187,65 @@ lottie.loadAnimation({
   autoplay: true,
   path: 'multitasking.json' // path to your downloaded file
 });
+
+
+
+const counters = document.querySelectorAll(".counter");
+
+const runCounters = () => {
+  counters.forEach(counter => {
+    const target = +counter.dataset.target;
+    let count = 0;
+    const step = target / 60;
+
+    const update = () => {
+      count += step;
+      if(count < target){
+        counter.innerText = Math.floor(count).toLocaleString();
+        requestAnimationFrame(update);
+      }else{
+        counter.innerText = target.toLocaleString();
+      }
+    };
+    update();
+  });
+};
+
+const observer = new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    runCounters();
+    observer.disconnect();
+  }
+});
+
+observer.observe(document.getElementById("counters"));
+
+
+
+
+const preview = document.getElementById("cursorPreview");
+const img = document.getElementById("cursorImg");
+
+document.querySelectorAll(".counter-card").forEach(card=>{
+  card.addEventListener("mouseenter",()=>{
+    img.src = card.dataset.img;
+    preview.style.opacity = "1";
+  });
+
+  card.addEventListener("mousemove",(e)=>{
+    preview.style.left = e.clientX - preview.offsetWidth/2 + "px";
+    preview.style.top = e.clientY - preview.offsetHeight/2 + "px";
+  });
+
+  card.addEventListener("mouseleave",()=>{
+    preview.style.opacity = "0";
+  });
+});
+
+
+
+
+
 </script>
 
 </body>
