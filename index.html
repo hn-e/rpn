@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Masked Text</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Protest+Guerrilla&display=swap" rel="stylesheet">
+
+  <style>
+    .text-mask {
+      background-image: url("./arphead.png");
+      background-size: 120%;
+      background-position: 50% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: 'Protest Guerrilla', serif;
+      display: inline-block;
+      transition: background-position 0.08s linear;
+    }
+  </style>
+</head>
+
+<body class="m-0">
+  <section class="h-screen flex items-center justify-center bg-white">
+    <div class="text-center leading-none">
+      <h1 id="maskText" class="text-mask leading-none font-black text-[clamp(16rem,32vw,26rem)]">ARPAN<br>GOHE</h1>
+    </div>
+  </section>
+
+<script>
+const text = document.getElementById("maskText");
+
+document.addEventListener("mousemove", (e) => {
+  const moveX = (e.clientX / window.innerWidth - 0.5) * 20;
+  const moveY = (e.clientY / window.innerHeight - 0.5) * 20;
+
+  text.style.backgroundPosition = `${50 + moveX}% ${50 + moveY}%`;
+});
+</script>
+
+</body>
+</html>
