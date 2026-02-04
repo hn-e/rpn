@@ -9,8 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Protest+Guerrilla&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
 
   <style>
+    body {
+      font-family: "DM Serif Text", serif;
+    }
     .text-mask {
       background-image: url("./arphead.png");
       background-size: 120%;
@@ -26,20 +31,109 @@
 </head>
 
 <body class="m-0">
+
+
+  <button id="menuBtn" class="fixed top-12 right-12 z-50 space-y-1">
+    <span class="block w-8 h-1 bg-black"></span>
+    <span class="block w-8 h-1 bg-black"></span>
+    <span class="block w-8 h-1 bg-black"></span>
+  </button>
+
+  <!-- Overlay Menu -->
+  <div id="menuOverlay" class="fixed inset-0 z-40 flex items-center justify-center pointer-events-none">
+    <div id="menuCircle" class="w-0 h-0 rounded-full bg-purple-600 transition-all duration-500 ease-out flex items-center justify-center overflow-hidden">
+      <div class="opacity-0 text-center text-white text-3xl space-y-4" id="menuLinks">
+        <a href="#">WORK</a>
+        <br><br>
+        <a href="#">CONTACT</a>
+        <br><br>
+        <a href="#">ABOUT</a>
+      </div>
+    </div>
+  </div>
+  
+  
   <section class="h-screen flex items-center justify-center bg-white">
     <div class="text-center leading-none">
       <h1 id="maskText" class="text-mask leading-none font-black text-[clamp(16rem,32vw,26rem)]">ARPAN<br>GOHE</h1>
     </div>
   </section>
 
+
+
+  <div class="bg-purple-300">
+    <div class="mx-auto max-w-7xl py-24 sm:px-6 sm:py-32 lg:px-8">
+      <div class="relative isolate overflow-hidden bg-gray-800 px-6 pt-16 after:pointer-events-none after:absolute after:inset-0 after:inset-ring after:inset-ring-white/10 sm:rounded-3xl sm:px-16 after:sm:rounded-3xl md:pt-24 lg:flex lg:gap-x-20 lg:px-24 lg:pt-0">
+        <svg viewBox="0 0 1024 1024" aria-hidden="true" class="absolute top-1/2 left-1/2 -z-10 size-256 -translate-y-1/2 mask-[radial-gradient(closest-side,white,transparent)] sm:left-full sm:-ml-80 lg:left-1/2 lg:ml-0 lg:-translate-x-1/2 lg:translate-y-0">
+          <circle r="512" cx="512" cy="512" fill="url(#759c1415-0410-454c-8f7c-9a820de03641)" fill-opacity="0.7" />
+          <defs>
+            <radialGradient id="759c1415-0410-454c-8f7c-9a820de03641">
+              <stop stop-color="#7775D6" />
+              <stop offset="1" stop-color="#E935C1" />
+            </radialGradient>
+          </defs>
+        </svg>
+        <div class="mx-auto max-w-md text-center lg:mx-0 lg:flex-auto lg:py-32 lg:text-left">
+          <h2 class="text-3xl font-semibold tracking-tight text-balance text-white sm:text-4xl">AI brains. Marketing muscle. Builder mindset.</h2>
+          <p class="mt-6 text-lg/8 text-pretty text-gray-300">Why assemble a tech Avengers when I’m already the squad?</p>
+          <div class="mt-10 flex items-center justify-center gap-x-6 lg:justify-start">
+            <a href="#" class="rounded-md bg-gray-700 px-3.5 py-2.5 text-sm font-semibold text-white inset-ring inset-ring-white/5 hover:bg-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"> Get started </a>
+            <a href="#" class="text-sm/6 font-semibold text-white hover:text-gray-100">
+              Learn more
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <div id="lottie"></div>
+      </div>
+    </div>
+  </div>
+
+  
+  
+
 <script>
 const text = document.getElementById("maskText");
 
 document.addEventListener("mousemove", (e) => {
-  const moveX = (e.clientX / window.innerWidth - 0.5) * 20;
-  const moveY = (e.clientY / window.innerHeight - 0.5) * 20;
+  const moveX = (e.clientX / window.innerWidth - 0.5) * 10;
+  const moveY = (e.clientY / window.innerHeight - 0.5) * 10;
 
   text.style.backgroundPosition = `${50 + moveX}% ${50 + moveY}%`;
+});
+
+
+const btn = document.getElementById("menuBtn");
+const overlay = document.getElementById("menuOverlay");
+const circle = document.getElementById("menuCircle");
+const links = document.getElementById("menuLinks");
+
+let open = false;
+
+btn.onclick = () => {
+  open = !open;
+
+  if(open){
+    overlay.classList.remove("pointer-events-none");
+    circle.style.width = "250vmax";
+    circle.style.height = "250vmax";
+    setTimeout(()=> links.classList.remove("opacity-0"),300);
+  }else{
+    circle.style.width = "0";
+    circle.style.height = "0";
+    links.classList.add("opacity-0");
+    setTimeout(()=> overlay.classList.add("pointer-events-none"),400);
+  }
+};
+
+
+
+lottie.loadAnimation({
+  container: document.getElementById('lottie'),
+  renderer: 'svg',
+  loop: true,
+  autoplay: true,
+  path: 'multitasking.json' // path to your downloaded file
 });
 </script>
 
